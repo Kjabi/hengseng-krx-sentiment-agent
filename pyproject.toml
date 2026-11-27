@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hs-sentiment-agent"
+version = "0.1.0"
+description = "HengSeng (HKEX) & KRX Multi-Source Social & News Sentiment n+1 Price Prediction Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "apify-client>=1.7.0",
+    "exa-py>=1.0.0",
+    "yfinance>=0.2.40",
+    "vaderSentiment>=3.3.2",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.7.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "plotly>=5.22.0",
+    "jinja2>=3.1.4",
+    "beautifulsoup4>=4.12.3",
+    "requests>=2.32.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+hs-sentiment = "hs_sentiment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hs_sentiment*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
